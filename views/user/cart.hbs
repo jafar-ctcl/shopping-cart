@@ -1,0 +1,88 @@
+<section class="container-main">
+    <div class="container">
+        <h4 class="mb-3">Your Cart</h4>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Title</th>
+                        <th>Price</th>
+                        <th style="width:180px">Quantity</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each products}}
+                    <tr>
+                        <td style="width:90px"><img class="img-fluid rounded" src="/product-images/{{this.product._id}}.png" alt="" style="max-width:80px"></td>
+                        <td>{{this.product.Name}}</td>
+                        <td>Rs {{this.product.Price}}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-outline-secondary btn-sm me-2" onclick="changeQuantity('{{this._id}}','{{this.product._id}}',-1)">-</button>
+                                <span id="{{this.product._id}}">{{this.quantity}}</span>
+                                <button class="btn btn-outline-secondary btn-sm ms-2" onclick="changeQuantity('{{this._id}}','{{this.product._id}}',1)">+</button>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="removeBtn('{{this._id}}','{{this.product._id}}')">Remove</button>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            <div class="card p-3" style="min-width:240px">
+                <h6 class="mb-2">Order Summary</h6>
+                <div class="d-flex justify-content-between mb-2"><span class="text-muted">Total</span><strong>Rs {{totalValue}}</strong></div>
+                <a href="/place-order" class="btn btn-success w-100">Place order</a>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    function changeQuantity(cartId, proId, count) {
+        let quantity = parseInt(document.getElementById(proId).innerHTML)
+        console.log("quantity", quantity)
+        $.ajax({
+            url: '/change-product-quantity',
+            data: {
+                cart: cartId,
+                product: proId,
+                count: count,
+                quantity: quantity
+            },
+            method: 'post',
+            success: (response) => {
+                if (response.removeProduct) {
+                    alert("Product removed from cart")
+                    location.reload(true);
+
+                } else {
+                    document.getElementById(proId).innerHTML = quantity + count
+                }
+            }
+        })
+    }
+    function removeBtn(cartId,proId){
+
+        // Use the same endpoint for remove: decrement by 1 when quantity is 1
+        $.ajax({
+            url: '/change-product-quantity',
+            data: { cart: cartId, product: proId, count: -1, quantity: 1 },
+            method: 'post',
+            success: (response) => {
+                if (response.removeProduct) {
+                    alert('Product removed from cart')
+                    location.reload(true)
+                } else {
+                    location.reload(true)
+                }
+            }
+        })
+
+    }
+</script>
