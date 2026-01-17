@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+	--bg:#f7f8fb;
+	--card:#ffffff;
+	--muted:#6c757d;
+	--primary:#0d6efd;
+	--accent:#ff6b6b;
+	--radius:12px;
+}
+
+*{box-sizing:border-box}
+body{
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background:var(--bg);
+	color:#222;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+.container-main{padding:2rem 1rem}
+
+/* Navbar tweaks */
+.navbar-brand{font-weight:700;color:var(--primary)!important}
+.navbar{box-shadow:0 2px 8px rgba(12,12,12,0.04);background:#fff}
+
+/* Hero */
+.hero{background:linear-gradient(180deg, #fff 0%, var(--bg) 100%);padding:2rem 0;margin-bottom:1rem}
+.hero .lead{color:var(--muted)}
+
+/* Product grid */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}
+.product-card{background:var(--card);border-radius:var(--radius);padding:0.75rem;box-shadow:0 6px 18px rgba(20,20,20,0.05);display:flex;flex-direction:column;height:100%;transition:transform .18s ease,box-shadow .18s ease}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,20,20,0.08)}
+.product-image{height:160px;background:#f4f6fb;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image img{max-width:100%;max-height:100%;object-fit:contain}
+.product-info{padding:0.75rem 0 0.5rem;flex:1;display:flex;flex-direction:column}
+.product-title{font-size:1rem;font-weight:600;margin-bottom:0.25rem;color:#111}
+.product-desc{font-size:0.875rem;color:var(--muted);flex:1}
+.product-meta{display:flex;align-items:center;justify-content:space-between;margin-top:0.65rem}
+.price{font-weight:700;color:var(--accent);font-size:1.05rem}
+.btn-primary-custom{background:var(--primary);border-color:var(--primary);color:#fff;border-radius:8px;padding:.45rem .75rem}
+
+/* Cart badge */
+#cart-count{margin-left:6px}
+
+/* Footer */
+.site-footer{padding:2rem 1rem;background:transparent;color:var(--muted);text-align:center;margin-top:2rem}
+
+/* Forms */
+.form-control{border-radius:8px}
+
+@media (max-width:576px){
+	.product-image{height:140px}
+}
+
+/* Utility */
+.text-muted{color:var(--muted)!important}
+
+/* Auth card */
+.auth-card{background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,0.06)}
+.auth-card .form-label{font-weight:600}
+.auth-card .btn-primary{background:var(--primary);border-color:var(--primary)}
+
+
