@@ -1,0 +1,21 @@
+# Node
+node_modules/
+npm-debug.log*
+.env
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+
+# Build and logs
+dist/
+coverage/
+logs/
+*.log
+
+# OS files
+Desktop.ini
+
+# Images uploaded/generated
+product-images/
+/public/images/product-images/
