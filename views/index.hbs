@@ -1,0 +1,30 @@
+<section class="container-main">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <h3 class="mb-0">Featured Products</h3>
+      <p class="text-muted mb-0">Best picks for you</p>
+    </div>
+
+    <div class="product-grid">
+      {{#each products}}
+      <div class="product-card">
+        <div class="product-image">
+          <img src="{{this.image}}" alt="{{this.name}}">
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-title">{{this.name}}</div>
+            <div class="product-desc">{{this.description}}</div>
+          </div>
+          <div class="product-meta">
+            <div class="price">Rs {{this.price}}</div>
+            <div class="d-flex" style="gap:.5rem">
+              <a href="#" class="btn btn-primary-custom btn-sm">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
